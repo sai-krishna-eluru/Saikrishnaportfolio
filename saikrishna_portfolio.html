@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Krishna Eluru — Senior Java Backend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0e1420;
+    --surface2: #141b2d;
+    --surface3: #1a2338;
+    --border: rgba(99,179,237,0.12);
+    --border2: rgba(99,179,237,0.06);
+    --accent: #4fc3f7;
+    --accent2: #38bdf8;
+    --accent3: #7dd3fc;
+    --gold: #f6c90e;
+    --green: #4ade80;
+    --purple: #a78bfa;
+    --text: #e8edf5;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: rgba(79,195,247,0.15);
+    --glow2: rgba(79,195,247,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Page wrapper ─── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    position: relative;
+    min-height: 340px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 40%, #071320 100%);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 0 80px rgba(79,195,247,0.08),
+      0 40px 80px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 52px 56px;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(79,195,247,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(167,139,250,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: -1px; right: -1px; bottom: -1px;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--accent), transparent, var(--purple));
+    border-radius: 0 24px 24px 0;
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,195,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,195,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .cover-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .cover-name span {
+    color: var(--accent);
+  }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-tagline {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 480px;
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .cover-dots {
+    position: absolute;
+    right: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    opacity: 0.15;
+  }
+
+  .cover-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ─── Section title ─── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-label .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(79,195,247,0.2), rgba(79,195,247,0.05));
+    border: 1px solid rgba(79,195,247,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .section-label h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-label .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ─── Grid layouts ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ─── Card base ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 4px 24px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.03);
+    transition: border-color 0.2s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(79,195,247,0.15), transparent);
+  }
+
+  .card-accent { border-left: 3px solid var(--accent); }
+  .card-gold   { border-left: 3px solid var(--gold); }
+  .card-green  { border-left: 3px solid var(--green); }
+  .card-purple { border-left: 3px solid var(--purple); }
+
+  /* ─── ABOUT ─── */
+  .section { margin-bottom: 32px; }
+
+  .about-card {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .about-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(79,195,247,0.2), rgba(167,139,250,0.15));
+    border: 2px solid rgba(79,195,247,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(79,195,247,0.12);
+  }
+
+  .about-text p {
+    color: var(--text2);
+    font-size: 13.5px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .chip {
+    background: rgba(79,195,247,0.07);
+    border: 1px solid rgba(79,195,247,0.15);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11.5px;
+    color: var(--accent3);
+    font-weight: 500;
+  }
+
+  .chip-green {
+    background: rgba(74,222,128,0.07);
+    border-color: rgba(74,222,128,0.2);
+    color: #86efac;
+  }
+
+  /* ─── SKILLS ─── */
+  .skill-group { margin-bottom: 4px; }
+
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .skill-tag.hot {
+    background: rgba(79,195,247,0.08);
+    border-color: rgba(79,195,247,0.18);
+    color: var(--accent3);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-card { margin-bottom: 16px; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .exp-date {
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  .exp-role {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 14px;
+    letter-spacing: 0.03em;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .exp-bullets li {
+    font-size: 12.5px;
+    color: var(--text2);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 2px;
+  }
+
+  .exp-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .tech-pill {
+    background: rgba(79,195,247,0.06);
+    border: 1px solid rgba(79,195,247,0.1);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    color: var(--text3);
+    font-family: 'DM Sans', monospace;
+  }
+
+  /* ─── PROJECTS ─── */
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: rgba(79,195,247,0.08);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .project-metrics {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-width: 60px;
+  }
+
+  .metric-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .metric-label {
+    font-size: 9.5px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  /* ─── CERTS ─── */
+  .cert-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .cert-icon-azure { background: rgba(0,137,214,0.15); border: 1px solid rgba(0,137,214,0.25); }
+  .cert-icon-ibm   { background: rgba(246,201,14,0.12); border: 1px solid rgba(246,201,14,0.25); }
+  .cert-icon-edu   { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); }
+
+  .cert-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .cert-issuer {
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--surface3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 1px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .contact-value {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .edu-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 5px;
+    box-shadow: 0 0 8px rgba(79,195,247,0.5);
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .edu-school {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .edu-date {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 28px 0 0;
+    border-top: 1px solid var(--border2);
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.04em;
+  }
+
+  .footer span {
+    color: var(--accent);
+  }
+
+  /* ─── Glow divider ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(79,195,247,0.2), transparent);
+    margin: 8px 0 24px;
+  }
+
+  /* ─── Print ─── */
+  @media print {
+    body { background: #080c14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════ COVER ══════════════ -->
+  <div class="cover">
+    <div class="cover-grid"></div>
+    <div class="cover-badge">⚡ Available for Opportunities</div>
+    <div class="cover-name">Sai Krishna<br><span>Eluru</span></div>
+    <div class="cover-title">Senior Java Backend Engineer &nbsp;·&nbsp; Distributed Systems &nbsp;·&nbsp; Cloud-Native</div>
+    <div class="cover-tagline">
+      Building high-throughput, reactive microservices that scale to millions of events per day — where performance engineering meets elegant architecture.
+    </div>
+    <div class="cover-dots">
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+      <div class="cover-dot"></div><div class="cover-dot"></div><div class="cover-dot"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="icon">👤</div>
+      <h2>About Me</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card card-accent">
+      <div class="about-card">
+        <div class="about-avatar">SK</div>
+        <div class="about-text">
+          <p>
+            Full-stack–capable backend engineer with <strong>4+ years of experience</strong> architecting high-throughput distributed systems for banking and enterprise reliability domains. Specializes in reactive Java microservices, Kafka event-driven pipelines, and cloud-native deployments that handle millions of real-time transactions daily.
+          </p>
+          <p>
+            Currently at <strong>Barclays</strong> designing instant-payment systems — obsessing over JVM internals, GC tuning, and sub-millisecond latency. Previously at <strong>Wipro</strong> powering Microsoft's OS reliability telemetry infrastructure on Azure at planet scale.
+          </p>
+          <div class="about-chips">
+            <span class="chip">🇺🇸 Chandler, AZ</span>
+            <span class="chip">☁️ Azure Certified</span>
+            <span class="chip chip-green">✓ Open to Roles</span>
+            <span class="chip">🎓 MS Computer Science — NAU</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ SKILLS ══════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="icon">⚙️</div>
+      <h2>Technical Skills</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="skill-group">
+          <div class="skill-group-title">Core Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">Java 8/11</span>
+            <span class="skill-tag hot">Spring Boot</span>
+            <span class="skill-tag hot">Spring WebFlux</span>
+            <span class="skill-tag hot">Project Reactor</span>
+            <span class="skill-tag">Spring MVC</span>
+            <span class="skill-tag">Spring Security</span>
+            <span class="skill-tag">Hibernate / JPA</span>
+            <span class="skill-tag">OAuth2 / JWT</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px;" class="skill-group">
+          <div class="skill-group-title">Messaging & Streaming</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">Apache Kafka</span>
+            <span class="skill-tag">AWS Kinesis</span>
+            <span class="skill-tag">AWS SNS</span>
+            <span class="skill-tag">Event-Driven Arch.</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px;" class="skill-group">
+          <div class="skill-group-title">Performance & Observability</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">JVM / GC Tuning</span>
+            <span class="skill-tag">Elastic APM</span>
+            <span class="skill-tag">JMeter</span>
+            <span class="skill-tag">VisualVM</span>
+            <span class="skill-tag">MDC Tracing</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="skill-group">
+          <div class="skill-group-title">Cloud & Infrastructure</div>
+          <div class="skill-tags">
+            <span class="skill-tag hot">AWS Lambda</span>
+            <span class="skill-tag hot">Kubernetes</span>
+            <span class="skill-tag hot">Docker</span>
+            <span class="skill-tag">Azure Monitor</span>
+            <span class="skill-tag">S3 / DynamoDB</span>
+            <span class="skill-tag">Cosmos DB</span>
+            <span class="skill-tag">Azure Synapse</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px;" class="skill-group">
+          <div class="skill-group-title">Data & Analytics</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Spark</span>
+            <span class="skill-tag">Hadoop / Hive</span>
+            <span class="skill-tag">Airflow</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">KQL</span>
+            <span class="skill-tag">Python</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px;" class="skill-group">
+          <div class="skill-group-title">DevOps & Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Jenkins / GitHub Actions</span>
+            <span class="skill-tag">Azure DevOps</span>
+            <span class="skill-tag">React / Redux</span>
+            <span class="skill-tag">JUnit / Mockito</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ EXPERIENCE ══════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="icon">💼</div>
+      <h2>Professional Experience</h2>
+      <div class="line"></div>
+    </div>
+
+    <!-- Barclays -->
+    <div class="card card-accent exp-card">
+      <div class="exp-header">
+        <div class="exp-company">Barclays</div>
+        <div class="exp-date">Jul 2024 — Present · 1 yr 10 mo</div>
+      </div>
+      <div class="exp-role">Java Software Engineer — Payments &amp; Distributed Systems</div>
+      <ul class="exp-bullets">
+        <li>Architected high-throughput instant-payment backends in <strong>Core Java 8/11</strong> with fine-tuned multithreading (ExecutorService, CountDownLatch, AtomicInteger), reducing processing latency by optimizing workload distribution across reactive pipelines.</li>
+        <li>Engineered non-blocking microservices using <strong>Spring WebFlux + Project Reactor</strong>, handling extreme concurrency with boundedElastic pools and backpressure-aware reactive chains.</li>
+        <li>Built advanced <strong>Kafka</strong> producer/consumer setups with custom serializers, rebalance listeners, ack-mode tuning, and Reactor context propagation for end-to-end distributed tracing.</li>
+        <li>Drove performance engineering initiatives with <strong>Elastic APM, JMeter, VisualVM</strong> — identified memory leaks, tuned G1/CMS/Parallel GC algorithms, and significantly improved throughput under peak load.</li>
+        <li>Designed event-driven <strong>AWS Lambda</strong> workflows integrating S3, DynamoDB, Kinesis, and SNS for asynchronous payment processing.</li>
+        <li>Containerized services on <strong>Docker + Kubernetes</strong> and secured microservice communications via SSL/TLS, JKS, and certificate-based auth.</li>
+        <li>Developed reusable <strong>React/Redux</strong> UI components with lazy loading, code-splitting, and SPA routing; automated Unix deployments via Python scripts.</li>
+      </ul>
+      <div class="exp-tech">
+        <span class="tech-pill">Java 11</span><span class="tech-pill">Spring WebFlux</span><span class="tech-pill">Project Reactor</span><span class="tech-pill">Kafka</span><span class="tech-pill">Kubernetes</span><span class="tech-pill">AWS Lambda</span><span class="tech-pill">Elastic APM</span><span class="tech-pill">React</span><span class="tech-pill">Docker</span><span class="tech-pill">JMeter</span>
+      </div>
+    </div>
+
+    <!-- Wipro -->
+    <div class="card card-purple exp-card" style="margin-bottom:0;">
+      <div class="exp-header">
+        <div class="exp-company">Wipro Limited <span style="font-size:12px;color:var(--text3);font-weight:400;">· Microsoft Project</span></div>
+        <div class="exp-date">Feb 2021 — Jan 2023 · 2 yrs</div>
+      </div>
+      <div class="exp-role">Java Software Engineer — OS Reliability &amp; Telemetry Ingestion</div>
+      <ul class="exp-bullets">
+        <li>Engineered real-time telemetry ingestion systems processing <strong>millions of OS events/day</strong> using Java 8/11, Spring Boot, Kafka, and Azure Synapse for Microsoft's Windows quality validation.</li>
+        <li>Designed distributed <strong>microservices ecosystem</strong> with Kafka-powered async event processing; improved observability across services via Azure Monitor and KQL dashboards.</li>
+        <li>Implemented <strong>Spring Security + OAuth2 + JWT + RBAC</strong> for secure auth across internal Microsoft platforms handling sensitive reliability data.</li>
+        <li>Built full-stack engineering portals (<strong>Java backend + React frontend</strong>) enabling release managers to monitor OS health and reliability KPIs in real time.</li>
+        <li>Optimized data persistence layers with <strong>Hibernate/JPA on Cosmos DB and SQL</strong> — reduced query latency and accelerated release cycle analytics.</li>
+        <li>Ran <strong>JVM performance tuning</strong>, GC optimization, and multithreading profiling for high-volume telemetry workloads; led production incident resolution across multiple Windows release cycles.</li>
+      </ul>
+      <div class="exp-tech">
+        <span class="tech-pill">Java 8</span><span class="tech-pill">Spring Boot</span><span class="tech-pill">Kafka</span><span class="tech-pill">Azure Monitor</span><span class="tech-pill">Cosmos DB</span><span class="tech-pill">Synapse</span><span class="tech-pill">KQL</span><span class="tech-pill">Spark</span><span class="tech-pill">Jenkins</span><span class="tech-pill">React</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ PROJECTS ══════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="icon">🚀</div>
+      <h2>Key Projects</h2>
+      <div class="line"></div>
+    </div>
+    <div class="grid-3">
+
+      <div class="card card-accent">
+        <div class="project-num">01</div>
+        <div class="project-title">Reactive Instant Payment Engine</div>
+        <div class="project-desc">
+          Built a non-blocking payment processing core at Barclays using Spring WebFlux and Project Reactor with optimized Kafka pipelines, achieving high-concurrency throughput with minimal latency overhead.
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">99.9%</div><div class="metric-label">Uptime</div></div>
+          <div class="metric"><div class="metric-val">↓30%</div><div class="metric-label">Latency</div></div>
+        </div>
+        <div class="exp-tech" style="margin-top:12px;">
+          <span class="tech-pill">WebFlux</span><span class="tech-pill">Kafka</span><span class="tech-pill">G1GC</span><span class="tech-pill">Elastic APM</span>
+        </div>
+      </div>
+
+      <div class="card card-green">
+        <div class="project-num">02</div>
+        <div class="project-title">Windows OS Telemetry Ingestion Platform</div>
+        <div class="project-desc">
+          Architected a large-scale telemetry pipeline for Microsoft at Wipro, ingesting millions of OS reliability events per day via Kafka into Azure Synapse and Cosmos DB, feeding real-time KPI dashboards.
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">M+</div><div class="metric-label">Events/Day</div></div>
+          <div class="metric"><div class="metric-val">↑40%</div><div class="metric-label">Observ.</div></div>
+        </div>
+        <div class="exp-tech" style="margin-top:12px;">
+          <span class="tech-pill">Kafka</span><span class="tech-pill">Synapse</span><span class="tech-pill">Spark</span><span class="tech-pill">Azure</span>
+        </div>
+      </div>
+
+      <div class="card card-gold">
+        <div class="project-num">03</div>
+        <div class="project-title">Event-Driven AWS Serverless Workflow</div>
+        <div class="project-desc">
+          Designed an AWS Lambda-centric serverless architecture integrating S3, DynamoDB, Kinesis, and SNS for asynchronous, scalable payment event processing with zero-downtime deployments on Kubernetes.
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">0ms</div><div class="metric-label">Downtime</div></div>
+          <div class="metric"><div class="metric-val">Auto</div><div class="metric-label">Scale</div></div>
+        </div>
+        <div class="exp-tech" style="margin-top:12px;">
+          <span class="tech-pill">Lambda</span><span class="tech-pill">DynamoDB</span><span class="tech-pill">Kinesis</span><span class="tech-pill">K8s</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ CERTS + EDUCATION ══════════════ -->
+  <div class="grid-2" style="margin-bottom:32px;">
+
+    <!-- Certifications -->
+    <div>
+      <div class="section-label">
+        <div class="icon">🏅</div>
+        <h2>Certifications</h2>
+        <div class="line"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="cert-card">
+          <div class="cert-icon cert-icon-azure">☁️</div>
+          <div>
+            <div class="cert-name">Microsoft Certified: Azure Fundamentals</div>
+            <div class="cert-issuer">Microsoft &nbsp;·&nbsp; AZ-900</div>
+          </div>
+        </div>
+        <div style="height:1px;background:var(--border2);"></div>
+        <div class="cert-card">
+          <div class="cert-icon cert-icon-ibm">📊</div>
+          <div>
+            <div class="cert-name">IBM Certified Solution Expert — Cognos BI</div>
+            <div class="cert-issuer">IBM &nbsp;·&nbsp; Business Intelligence</div>
+          </div>
+        </div>
+        <div style="height:1px;background:var(--border2);"></div>
+        <div class="cert-card">
+          <div class="cert-icon cert-icon-edu">🎖️</div>
+          <div>
+            <div class="cert-name">Merit-Based Scholarship Recipient</div>
+            <div class="cert-issuer">Northern Arizona University</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <div class="section-label">
+        <div class="icon">🎓</div>
+        <h2>Education</h2>
+        <div class="line"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:20px;">
+        <div class="edu-item">
+          <div class="edu-bullet"></div>
+          <div>
+            <div class="edu-degree">M.S. — Computer Science</div>
+            <div class="edu-school">Northern Arizona University, Flagstaff, AZ</div>
+            <div class="edu-date">Jan 2023 – May 2024</div>
+          </div>
+        </div>
+        <div style="height:1px;background:var(--border2);margin-left:22px;"></div>
+        <div class="edu-item">
+          <div class="edu-bullet" style="background:var(--purple);box-shadow:0 0 8px rgba(167,139,250,0.4);"></div>
+          <div>
+            <div class="edu-degree">B.Tech — Information Technology</div>
+            <div class="edu-school">JNTU Kakinada, India</div>
+            <div class="edu-date">Jun 2016 – Aug 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <div class="section">
+    <div class="section-label">
+      <div class="icon">✉️</div>
+      <h2>Contact</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px;">
+      <div>
+        <div class="contact-row">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">saikrishnaeluru@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Chandler, Arizona, USA</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-row">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">linkedin.com/in/saikrishnaeluru</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🎯</div>
+          <div>
+            <div class="contact-label">Open To</div>
+            <div class="contact-value">Backend · Cloud · Distributed Systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <div class="footer">
+    Sai Krishna Eluru &nbsp;·&nbsp; <span>Senior Java Backend Engineer</span> &nbsp;·&nbsp; Built with precision &amp; purpose
+  </div>
+
+</div>
+</body>
+</html>
